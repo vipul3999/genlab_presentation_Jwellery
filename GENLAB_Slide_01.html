@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENLAB – Who We Are</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: #080808;
+  color: #fff;
+  display: flex;
+  padding: 48px 64px;
+  box-sizing: border-box;
+  animation: slideIn 1.2s ease forwards;
+  position: relative;
+}
+
+/* ===== TYPO ===== */
+.title-font { font-family: 'Playfair Display', serif; }
+.gold { color: #C5A059; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes leftIn {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes upIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== LEFT ===== */
+.left {
+  width: 40%;
+  padding-right: 48px;
+  animation: leftIn 1.2s ease forwards;
+}
+
+.line {
+  width: 60px;
+  height: 2px;
+  background: #C5A059;
+  margin: 24px 0;
+}
+
+/* ===== RIGHT ===== */
+.right {
+  width: 60%;
+  padding-left: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  animation: upIn 1.2s ease forwards;
+  animation-delay: .3s;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 32px;
+  border-left: 3px solid transparent;
+  opacity: 0;
+  animation: upIn .8s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: .6s; }
+.card:nth-child(2) { animation-delay: .8s; }
+.card:nth-child(3) { animation-delay: 1s; }
+.card:nth-child(4) { animation-delay: 1.2s; }
+
+.card:hover {
+  border-left-color: #C5A059;
+  transform: translateY(-6px);
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #151515;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: 1px solid #222;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+
+  <!-- LEFT -->
+  <div class="left">
+    <p class="text-sm tracking-widest uppercase text-[#C5A059] mb-4">Who We Are</p>
+
+    <h1 class="title-font text-5xl font-bold mb-4">
+      GEN<span class="gold">LAB</span> STUDIO
+    </h1>
+
+    <p class="title-font text-2xl mb-2">AI Visual Production House</p>
+
+    <div class="line"></div>
+
+    <p class="text-gray-300 text-lg mb-4">
+      We combine artificial intelligence with cinematic storytelling to redefine jewellery advertising.
+    </p>
+
+    <p class="text-gray-400 text-lg">
+      No physical shoots. No logistical complexity. Pure creative freedom.
+    </p>
+
+    <div class="mt-8 flex items-center gap-3 text-sm uppercase tracking-widest text-gray-500">
+      <span class="w-2 h-2 bg-[#C5A059] rounded-full"></span>
+      No Physical Shoots Required
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-film text-[#C5A059]"></i></div>
+      <h3 class="title-font text-2xl mb-2">Advertising Film Editing</h3>
+      <p class="text-gray-400 text-sm">Precision pacing for maximum brand impact.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-robot text-[#C5A059]"></i></div>
+      <h3 class="title-font text-2xl mb-2">AI Scene Generation</h3>
+      <p class="text-gray-400 text-sm">Luxury environments created digitally.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="far fa-gem text-[#C5A059]"></i></div>
+      <h3 class="title-font text-2xl mb-2">Product Visualization</h3>
+      <p class="text-gray-400 text-sm">Every cut, every sparkle enhanced.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-bezier-curve text-[#C5A059]"></i></div>
+      <h3 class="title-font text-2xl mb-2">Motion Design</h3>
+      <p class="text-gray-400 text-sm">Static assets turned cinematic.</p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

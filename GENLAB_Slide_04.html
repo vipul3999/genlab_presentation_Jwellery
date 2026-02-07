@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>From Product Photo to Ad Visual</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: #050505 url("https://page.gensparksite.com/slides_images/6174073fdd979ba98ea231b15f79784b.webp") center/cover no-repeat;
+  position: relative;
+  color: #fff;
+  animation: slideIn 1.2s ease forwards;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 48px 64px;
+  display: flex;
+  gap: 64px;
+}
+
+/* ===== TYPO ===== */
+.title-font { font-family: 'Playfair Display', serif; }
+.gold { color: #C5A059; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== LEFT ===== */
+.left {
+  flex: 1;
+  animation: fadeLeft 1s ease forwards;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 36px;
+  padding-bottom: 28px;
+  border-left: 1px solid rgba(197,160,89,0.25);
+}
+
+.timeline-item:last-child {
+  border-left: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #C5A059;
+  background: #000;
+}
+
+.timeline-content {
+  opacity: 0;
+  animation: fadeUp .6s ease forwards;
+}
+
+.timeline-content:nth-child(1){ animation-delay:.8s;}
+.timeline-content:nth-child(2){ animation-delay:1s;}
+.timeline-content:nth-child(3){ animation-delay:1.2s;}
+.timeline-content:nth-child(4){ animation-delay:1.4s;}
+
+/* ===== RIGHT ===== */
+.right {
+  width: 420px;
+  animation: fadeRight 1s ease forwards;
+  animation-delay: .3s;
+}
+
+.visual-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image-box {
+  height: 200px;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== AI BADGE ===== */
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1px solid #C5A059;
+  border-radius: 40px;
+  animation: glow 2s infinite;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 8px rgba(197,160,89,.3); }
+  50% { box-shadow: 0 0 24px rgba(197,160,89,.7); }
+  100% { box-shadow: 0 0 8px rgba(197,160,89,.3); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+  <div class="overlay"></div>
+
+  <div class="content">
+
+    <!-- LEFT -->
+    <div class="left">
+
+      <p class="tracking-widest uppercase text-gray-400 mb-4 flex items-center gap-3">
+        <span class="w-8 h-px bg-[#C5A059]"></span> The Process
+      </p>
+
+      <h1 class="title-font text-5xl font-bold mb-10">
+        From Product Photo<br>
+        to <span class="gold italic">Ad Visual</span>
+      </h1>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="title-font text-xl mb-1">1. Import</h3>
+          <p class="text-gray-400 text-sm">Upload simple product packshots.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="title-font text-xl gold mb-1">2. AI Scene Creation</h3>
+          <p class="text-gray-400 text-sm">Luxury environments & lighting generated.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="title-font text-xl mb-1">3. Motion & Polish</h3>
+          <p class="text-gray-400 text-sm">Camera moves, titles, offer overlays.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="title-font text-xl mb-1">4. Export</h3>
+          <p class="text-gray-400 text-sm">9:16, 16:9, 1:1 for all platforms.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+      <div class="visual-card">
+        <div class="image-box">
+          <img src="https://page.gensparksite.com/slides_images/1cbffff97454752962598a17707e954f.webp" alt="">
+        </div>
+
+        <div class="flex justify-center py-6 bg-black">
+          <div class="ai-badge">
+            <i class="fas fa-magic gold"></i>
+            <span class="text-xs tracking-widest uppercase">AI Scene Creation</span>
+          </div>
+        </div>
+
+        <div class="image-box">
+          <img src="https://page.gensparksite.com/slides_images/9ab885044a3e1bd616ab3b944bec294f.webp" alt="">
+        </div>
+      </div>
+
+      <p class="text-center text-xs tracking-widest text-gray-500 uppercase mt-6">
+        Zero physical production • Unlimited possibilities
+      </p>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

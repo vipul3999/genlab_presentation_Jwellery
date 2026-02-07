@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GENLAB – Our Promise</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.slide-container {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  background: #050505;
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+}
+
+/* ===== CONTENT ===== */
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ===== TYPO ===== */
+.title-font { font-family: 'Playfair Display', serif; }
+.body-font { font-family: 'Montserrat', sans-serif; }
+.text-gold { color: #C5A059; }
+
+/* ===== DECOR ===== */
+.corner {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(197,160,89,0.25);
+}
+
+.corner.tl {
+  top: 40px;
+  left: 40px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner.br {
+  bottom: 40px;
+  right: 40px;
+  border-left: none;
+  border-top: none;
+}
+
+.glow-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #C5A059;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(197,160,89,0.9);
+  animation: pulse 3s infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+  0% { opacity: .4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: .4; transform: scale(1); }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.delay-1 { animation-delay: .3s; }
+.delay-2 { animation-delay: .6s; }
+.delay-3 { animation-delay: .9s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+
+  <div class="overlay"></div>
+
+  <!-- Decorative corners -->
+  <div class="corner tl"></div>
+  <div class="corner br"></div>
+
+  <!-- Glow dots -->
+  <div class="glow-dot" style="top:20%; left:15%;"></div>
+  <div class="glow-dot" style="top:65%; left:80%; animation-delay:1s;"></div>
+  <div class="glow-dot" style="top:35%; left:60%; animation-delay:2s;"></div>
+
+  <!-- Content -->
+  <div class="content-wrapper">
+    <div class="max-w-4xl">
+
+      <h1 class="title-font text-6xl leading-tight mb-10 fade-in">
+        Your jewellery shines in reality.<br/>
+        <span class="text-gold font-bold">GENLAB STUDIO</span> studiomakes it <span class="italic">shine</span><br/>
+        on every screen ✨
+      </h1>
+
+      <div class="w-24 h-px bg-[#C5A059] mx-auto mb-10 opacity-60 fade-in delay-1"></div>
+
+      <div class="fade-in delay-2">
+        <p class="tracking-[0.2em] uppercase text-sm text-gray-400 mb-6">
+          Ready to transform your brand?
+        </p>
+
+    </div>
+  </div>
+
+  <!-- Footer Brand -->
+  <div class="absolute bottom-8 w-full text-center fade-in delay-3">
+    <p class="title-font text-2xl tracking-widest text-gray-700 opacity-30">
+      GENLAB
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

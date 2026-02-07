@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GENLAB Solution</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: #050505 url("https://page.gensparksite.com/slides_images/ef62d58efe59405c48e388edba29e550.webp") center/cover no-repeat;
+  color: #fff;
+  position: relative;
+  animation: slideIn 1.2s ease forwards;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5,5,5,0.92);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 48px 64px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== TYPO ===== */
+.title-font { font-family: 'Playfair Display', serif; }
+.gold { color: #C5A059; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  animation: fadeUp 1s ease forwards;
+}
+
+.header p,
+.header h1 {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.header p { animation-delay: .2s; }
+.header h1 { animation-delay: .4s; }
+
+/* ===== MAIN ROW ===== */
+.row {
+  flex: 1;
+  display: flex;
+  gap: 32px;
+  padding: 0 48px;
+  margin-top: 40px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  flex: 1;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+}
+
+.input { border-left: 4px solid #4B5563; animation: fadeLeft 1s ease forwards; animation-delay: .6s; }
+.output { border-left: 4px solid #C5A059; background: rgba(197,160,89,0.05); animation: fadeRight 1s ease forwards; animation-delay: .6s; }
+
+/* ===== CHECK ITEMS ===== */
+.check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp .6s ease forwards;
+}
+
+.check:nth-child(1){ animation-delay:1s;}
+.check:nth-child(2){ animation-delay:1.2s;}
+.check:nth-child(3){ animation-delay:1.4s;}
+.check:nth-child(4){ animation-delay:1.6s;}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  border: 1px solid currentColor;
+}
+
+/* ===== ARROW ===== */
+.arrow {
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: .8s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+  <div class="overlay"></div>
+
+  <div class="content">
+
+    <!-- HEADER -->
+    <div class="header mb-10">
+      <p class="tracking-widest text-sm uppercase text-[#C5A059] mb-3">The Solution</p>
+      <h1 class="title-font text-5xl font-bold">
+        We Turn Product Photos Into <span class="italic gold">Advertising Films</span>
+      </h1>
+      <p class="text-gray-400 mt-3">Bridge static imagery and cinematic storytelling with AI.</p>
+    </div>
+
+    <!-- MAIN -->
+    <div class="row">
+
+      <!-- INPUT -->
+      <div class="card input">
+        <h2 class="title-font text-3xl mb-6">You Give</h2>
+
+        <div class="check">
+          <div class="icon text-gray-400"><i class="fas fa-camera"></i></div>
+          Product Images
+        </div>
+        <div class="check">
+          <div class="icon text-gray-400"><i class="fas fa-fingerprint"></i></div>
+          Brand Logo
+        </div>
+        <div class="check">
+          <div class="icon text-gray-400"><i class="fas fa-tag"></i></div>
+          Offer or Message
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow text-[#C5A059] text-2xl">
+        <i class="fas fa-magic"></i>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="card output">
+        <h2 class="title-font text-3xl mb-6">GENLAB Creates</h2>
+
+        <div class="check">
+          <div class="icon text-[#C5A059]"><i class="fas fa-gem"></i></div>
+          Luxury Ad Visuals
+        </div>
+        <div class="check">
+          <div class="icon text-[#C5A059]"><i class="fab fa-instagram"></i></div>
+          Short Reels
+        </div>
+        <div class="check">
+          <div class="icon text-[#C5A059]"><i class="fas fa-film"></i></div>
+          Cinematic Campaigns
+        </div>
+        <div class="check">
+          <div class="icon text-[#C5A059]"><i class="fas fa-tv"></i></div>
+          TV-Style Commercials
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <p class="text-center text-xs tracking-widest text-gray-500 mt-6 uppercase">
+      From Static to Cinematic in Record Time
+    </p>
+
+  </div>
+</div>
+
+</body>
+</html>

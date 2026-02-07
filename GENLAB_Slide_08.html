@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comparison: Traditional vs GENLAB</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.slide-container {
+  width: 1280px;
+  height: 720px;
+  background: #050505;
+  position: relative;
+  color: white;
+  animation: slideIn 1.2s ease forwards;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5,5,5,0.95);
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 48px 80px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== TYPO ===== */
+.title-font { font-family: 'Playfair Display', serif; }
+.body-font { font-family: 'Montserrat', sans-serif; }
+.text-gold { color: #C5A059; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== HEADER ===== */
+.header p,
+.header h1 {
+  opacity: 0;
+  animation: fadeUp .9s ease forwards;
+}
+
+.header p { animation-delay: .2s; }
+.header h1 { animation-delay: .4s; }
+
+/* ===== COMPARISON ===== */
+.comparison {
+  flex: 1;
+  display: flex;
+  gap: 32px;
+  position: relative;
+}
+
+/* VS Badge */
+.vs-badge {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #C5A059;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #C5A059;
+  background: #000;
+  z-index: 5;
+  animation: fadeUp .8s ease forwards;
+  animation-delay: 1.2s;
+}
+
+/* Columns */
+.col {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.col.left {
+  background: rgba(30,30,30,0.45);
+  border: 1px solid rgba(255,255,255,0.1);
+  animation: fadeLeft 1s ease forwards;
+  animation-delay: .6s;
+}
+
+.col.right {
+  background: rgba(197,160,89,0.05);
+  border: 1px solid rgba(197,160,89,0.6);
+  box-shadow: 0 0 30px rgba(197,160,89,0.1);
+  animation: fadeRight 1s ease forwards;
+  animation-delay: .6s;
+}
+
+/* Headers */
+.col-header {
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.col.right .col-header {
+  background: rgba(197,160,89,0.2);
+  border-bottom: 1px solid rgba(197,160,89,0.4);
+}
+
+/* Rows */
+.row {
+  flex: 1;
+  padding: 24px 32px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards;
+}
+
+.col.left .row { animation-delay: .9s; }
+.col.right .row { animation-delay: 1.1s; }
+
+.row:last-child { border-bottom: none; }
+
+/* Icons */
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon.left {
+  background: rgba(255,255,255,0.1);
+  color: #9CA3AF;
+}
+
+.icon.right {
+  background: rgba(197,160,89,0.2);
+  color: #C5A059;
+}
+
+/* Winner badge */
+.winner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #C5A059;
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: .1em;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide-container">
+  <div class="overlay"></div>
+
+  <div class="content-wrapper">
+
+    <!-- HEADER -->
+    <div class="header text-center mb-10">
+      <p class="tracking-[0.3em] uppercase text-sm text-gray-400 flex justify-center gap-3 mb-3">
+        <span class="w-8 h-px bg-[#C5A059]"></span>
+        Competitive Advantage
+        <span class="w-8 h-px bg-[#C5A059]"></span>
+      </p>
+      <h1 class="title-font text-5xl font-bold">
+        Why the <span class="text-gold italic">GENLAB Model</span> Wins
+      </h1>
+    </div>
+
+    <!-- COMPARISON -->
+    <div class="comparison">
+
+      <div class="vs-badge">VS</div>
+
+      <!-- TRADITIONAL -->
+      <div class="col left">
+        <div class="col-header">
+          <h3 class="title-font text-2xl text-gray-300">Traditional Production</h3>
+          <p class="text-xs uppercase tracking-widest text-gray-500">Physical Limitations</p>
+        </div>
+
+        <div class="row">
+          <div class="icon left"><i class="fas fa-money-bill-wave"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gray-400">Cost</p>
+            <p class="title-font text-xl text-gray-200">High Shoot Costs</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon left"><i class="fas fa-mountain"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gray-400">Scenes</p>
+            <p class="title-font text-xl text-gray-200">Limited Locations</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon left"><i class="fas fa-clock"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gray-400">Timeline</p>
+            <p class="title-font text-xl text-gray-200">Weeks Required</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon left"><i class="fas fa-layer-group"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gray-400">Volume</p>
+            <p class="title-font text-xl text-gray-200">One Ad / Shoot</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GENLAB -->
+      <div class="col right relative">
+        <div class="winner">Recommended</div>
+
+        <div class="col-header">
+          <h3 class="title-font text-2xl">GENLAB AI Production</h3>
+          <p class="text-xs uppercase tracking-widest text-gold font-bold">Digital Efficiency</p>
+        </div>
+
+        <div class="row">
+          <div class="icon right"><i class="fas fa-magic"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gold">Cost</p>
+            <p class="title-font text-xl">No Shoot Required</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon right"><i class="fas fa-globe"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gold">Scenes</p>
+            <p class="title-font text-xl">Unlimited Environments</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon right"><i class="fas fa-bolt"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gold">Timeline</p>
+            <p class="title-font text-xl">Days, Not Weeks</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="icon right"><i class="fas fa-clone"></i></div>
+          <div>
+            <p class="text-xs uppercase text-gold">Volume</p>
+            <p class="title-font text-xl">Multiple Variations</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <p class="text-center text-xs tracking-widest uppercase text-gray-500 mt-6">
+      Maximizing ROI through technology
+    </p>
+
+  </div>
+</div>
+
+</body>
+</html>

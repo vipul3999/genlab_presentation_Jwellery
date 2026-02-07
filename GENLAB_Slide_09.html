@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GENLAB Use Cases</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.slide-container {
+  width: 1280px;
+  height: 720px;
+  background: #050505;
+  position: relative;
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5,5,5,0.92);
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 40px 80px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== TYPO ===== */
+.title-font { font-family: 'Playfair Display', serif; }
+.body-font { font-family: 'Montserrat', sans-serif; }
+.text-gold { color: #C5A059; }
+
+/* ===== GRID ===== */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-content: center;
+  flex: 1;
+}
+
+/* ===== CARDS ===== */
+.use-card {
+  width: calc(33.333% - 16px);
+  min-height: 180px;
+  background: rgba(30,30,30,0.45);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp .6s ease forwards;
+}
+
+.use-card.wide {
+  width: calc(45% - 16px);
+}
+
+.use-card:hover {
+  transform: translateY(-6px);
+  border-color: #C5A059;
+  background: rgba(197,160,89,0.08);
+}
+
+.icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.use-card:hover .icon-wrap {
+  background: #C5A059;
+}
+
+.icon {
+  color: #C5A059;
+  font-size: 20px;
+}
+
+.use-card:hover .icon {
+  color: #000;
+}
+
+.hover-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: #C5A059;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+}
+
+.use-card:hover .hover-line {
+  transform: scaleX(1);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: .1s; }
+.delay-2 { animation-delay: .2s; }
+.delay-3 { animation-delay: .3s; }
+.delay-4 { animation-delay: .4s; }
+.delay-5 { animation-delay: .5s; }
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+  <div class="overlay"></div>
+
+  <div class="content-wrapper">
+
+    <!-- HEADER -->
+    <div class="text-center mb-8">
+      <p class="tracking-[0.3em] uppercase text-sm text-gray-400 flex justify-center gap-3 mb-3">
+        <span class="w-8 h-px bg-[#C5A059]"></span>
+        Applications
+        <span class="w-8 h-px bg-[#C5A059]"></span>
+      </p>
+      <h1 class="title-font text-5xl font-bold">
+        Where <span class="text-gold italic">GENLAB</span> Fits
+      </h1>
+    </div>
+
+    <!-- GRID -->
+    <div class="cards-grid">
+
+      <!-- Card 1 -->
+      <div class="use-card delay-1">
+        <div class="icon-wrap"><i class="fas fa-gifts icon"></i></div>
+        <h3 class="title-font text-xl mb-2">Festive Campaigns</h3>
+        <p class="text-gray-400 text-sm font-light">
+          High-impact visuals for Diwali, Eid, weddings and peak seasonal moments.
+        </p>
+        <div class="hover-line"></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="use-card delay-2">
+        <div class="icon-wrap"><i class="fas fa-gem icon"></i></div>
+        <h3 class="title-font text-xl mb-2">New Collection Launches</h3>
+        <p class="text-gray-400 text-sm font-light">
+          Cinematic reveals showcasing craftsmanship without physical shoots.
+        </p>
+        <div class="hover-line"></div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="use-card delay-3">
+        <div class="icon-wrap"><i class="fas fa-percent icon"></i></div>
+        <h3 class="title-font text-xl mb-2">Offer Promotions</h3>
+        <p class="text-gray-400 text-sm font-light">
+          Fast, bold creatives for sales, discounts and limited-time offers.
+        </p>
+        <div class="hover-line"></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="use-card wide delay-4">
+        <div class="flex gap-4">
+          <div class="icon-wrap"><i class="fas fa-mobile-alt icon"></i></div>
+          <div>
+            <h3 class="title-font text-xl mb-2">Social Media Daily Ads</h3>
+            <p class="text-gray-400 text-sm font-light">
+              Daily reels, stories and shorts to fight ad fatigue and stay visible.
+            </p>
+          </div>
+        </div>
+        <div class="mt-4 flex gap-2">
+          <span class="text-xs text-gold border border-[#C5A059] px-2 py-1 rounded">Stories</span>
+          <span class="text-xs text-gold border border-[#C5A059] px-2 py-1 rounded">Reels</span>
+        </div>
+        <div class="hover-line"></div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="use-card wide delay-5">
+        <div class="flex gap-4">
+          <div class="icon-wrap"><i class="fas fa-bullhorn icon"></i></div>
+          <div>
+            <h3 class="title-font text-xl mb-2">YouTube & Meta Ads</h3>
+            <p class="text-gray-400 text-sm font-light">
+              Performance creatives built for ROAS and A/B testing at scale.
+            </p>
+          </div>
+        </div>
+        <div class="mt-4 flex gap-2">
+          <span class="text-xs text-gold border border-[#C5A059] px-2 py-1 rounded">TrueView</span>
+          <span class="text-xs text-gold border border-[#C5A059] px-2 py-1 rounded">In-Stream</span>
+        </div>
+        <div class="hover-line"></div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
